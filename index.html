@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderVerse Travel Blog</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#fff9f4;
+    --surface:#ffffff;
+    --surface-soft:#fff3eb;
+    --text:#25212a;
+    --muted:#6d6673;
+    --accent:#ff6b57;
+    --accent-dark:#eb4d3d;
+    --line:rgba(37,33,42,0.1);
+    --shadow:0 18px 45px rgba(48, 30, 18, 0.12);
+}
+
+body.dark{
+    --bg:#17131b;
+    --surface:#211b24;
+    --surface-soft:#2a222e;
+    --text:#f5eff8;
+    --muted:#c0b8c7;
+    --accent:#ff8d73;
+    --accent-dark:#ff6b57;
+    --line:rgba(255,255,255,0.1);
+    --shadow:0 18px 45px rgba(0,0,0,0.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    transition:background 0.35s ease,color 0.35s ease;
+}
+
+img{
+    display:block;
+    width:100%;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+}
+
+nav{
+    position:fixed;
+    inset:0 0 auto 0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 8%;
+    transition:0.35s ease;
+}
+
+nav.scrolled{
+    background:rgba(255,255,255,0.88);
+    backdrop-filter:blur(16px);
+    box-shadow:0 8px 30px rgba(0,0,0,0.08);
+}
+
+body.dark nav.scrolled{
+    background:rgba(23,19,27,0.88);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand-mark{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--accent),#ffb36c);
+    color:#fff;
+    box-shadow:var(--shadow);
+}
+
+.brand h2{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:26px;
+    list-style:none;
+}
+
+.nav-links a{
+    position:relative;
+    font-weight:500;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:100%;
+    height:2px;
+    background:var(--accent);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    transform:scaleX(1);
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.icon-btn{
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:var(--surface);
+    color:var(--text);
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:transform 0.25s ease,background 0.25s ease,color 0.25s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible{
+    transform:translateY(-2px);
+    outline:none;
+}
+
+.icon-btn.active{
+    background:var(--accent);
+    color:#fff;
+}
+
+.icon-btn svg{
+    width:20px;
+    height:20px;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.hero{
+    min-height:100vh;
+    padding:130px 8% 80px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+    background:
+        linear-gradient(rgba(20,16,23,0.38),rgba(20,16,23,0.42)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80") center/cover;
+    color:#fff;
+}
+
+.hero-copy{
+    max-width:680px;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 16px;
+    border:1px solid rgba(255,255,255,0.24);
+    border-radius:999px;
+    background:rgba(255,255,255,0.1);
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(52px,8vw,88px);
+    line-height:0.98;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:560px;
+    color:rgba(255,255,255,0.88);
+    font-size:18px;
+    line-height:1.8;
+}
+
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:34px;
+}
+
+.primary-btn,
+.secondary-btn{
+    border:none;
+    border-radius:999px;
+    padding:14px 24px;
+    cursor:pointer;
+    transition:0.25s ease;
+}
+
+.primary-btn{
+    background:var(--accent);
+    color:#fff;
+    box-shadow:0 16px 35px rgba(255,107,87,0.35);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+    transform:translateY(-2px);
+}
+
+.secondary-btn{
+    background:rgba(255,255,255,0.12);
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.24);
+}
+
+.hero-panel{
+    justify-self:end;
+    width:min(100%,420px);
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:24px;
+    backdrop-filter:blur(16px);
+    padding:28px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.18);
+}
+
+.hero-panel h3{
+    font-size:24px;
+    margin-bottom:18px;
+}
+
+.trip-list{
+    display:grid;
+    gap:14px;
+}
+
+.trip-item{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,0.14);
+}
+
+.trip-item:last-child{
+    border-bottom:none;
+    padding-bottom:0;
+}
+
+.trip-item span{
+    display:block;
+    font-size:13px;
+    color:rgba(255,255,255,0.72);
+    margin-top:4px;
+}
+
+section{
+    padding:90px 8%;
+}
+
+.section-head{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:34px;
+}
+
+.section-head h2{
+    font-family:'Playfair Display',serif;
+    font-size:46px;
+}
+
+.section-head p{
+    max-width:500px;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:24px;
+}
+
+.feature-card,
+.side-card,
+.article-card,
+.tips-panel,
+.newsletter,
+.mini-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+}
+
+.feature-card{
+    border-radius:26px;
+    overflow:hidden;
+}
+
+.feature-card img{
+    height:360px;
+    object-fit:cover;
+}
+
+.feature-copy{
+    padding:28px;
+}
+
+.meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:14px;
+}
+
+.feature-copy h3,
+.article-card h3,
+.side-card h3,
+.newsletter h3,
+.tips-panel h3{
+    font-family:'Playfair Display',serif;
+}
+
+.feature-copy h3{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.feature-copy p,
+.article-card p,
+.side-card p,
+.newsletter p{
+    color:var(--muted);
+    line-height:1.75;
+}
+
+.side-stack{
+    display:grid;
+    gap:24px;
+}
+
+.side-card{
+    border-radius:24px;
+    overflow:hidden;
+}
+
+.side-card img{
+    height:180px;
+    object-fit:cover;
+}
+
+.side-card .content{
+    padding:22px;
+}
+
+.tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:34px;
+}
+
+.tag{
+    padding:10px 16px;
+    border-radius:999px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--muted);
+    cursor:pointer;
+    transition:0.25s ease;
+}
+
+.tag:hover,
+.tag.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+}
+
+.articles-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+}
+
+.article-card{
+    border-radius:22px;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(32px);
+    transition:0.55s ease;
+}
+
+.article-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.article-card img{
+    height:230px;
+    object-fit:cover;
+}
+
+.article-copy{
+    padding:22px;
+}
+
+.article-copy h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.article-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:18px;
+}
+
+.read-link{
+    color:var(--accent);
+    font-weight:600;
+}
+
+.insights-layout{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:24px;
+}
+
+.tips-panel{
+    border-radius:24px;
+    padding:28px;
+}
+
+.tips-panel h3{
+    font-size:32px;
+    margin-bottom:18px;
+}
+
+.tips-list{
+    display:grid;
+    gap:16px;
+}
+
+.tips-list li{
+    list-style:none;
+    padding:15px 18px;
+    border-radius:18px;
+    background:var(--surface-soft);
+    color:var(--text);
+    line-height:1.65;
+}
+
+.mini-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+}
+
+.mini-card{
+    border-radius:24px;
+    overflow:hidden;
+}
+
+.mini-card img{
+    height:190px;
+    object-fit:cover;
+}
+
+.mini-card .content{
+    padding:22px;
+}
+
+.newsletter{
+    border-radius:28px;
+    padding:38px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:20px;
+    align-items:center;
+}
+
+.newsletter h3{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.newsletter-form{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+.newsletter input{
+    min-width:260px;
+    padding:14px 18px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--text);
+}
+
+.newsletter input:focus{
+    outline:2px solid rgba(255,107,87,0.25);
+    border-color:var(--accent);
+}
+
+.newsletter-note{
+    margin-top:12px;
+    color:var(--accent);
+    font-weight:600;
+    display:none;
+}
+
+.newsletter-note.show{
+    display:block;
+}
+
+footer{
+    padding:40px 8% 60px;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    color:var(--muted);
+}
+
+.search-panel{
+    position:fixed;
+    top:92px;
+    right:8%;
+    z-index:1100;
+    width:min(92vw,360px);
+    padding:20px;
+    border-radius:22px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(-10px);
+    transition:0.25s ease;
+}
+
+.search-panel.open{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+.search-panel input{
+    width:100%;
+    padding:14px 16px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--text);
+}
+
+.search-results{
+    margin-top:16px;
+    display:grid;
+    gap:10px;
+}
+
+.search-results a{
+    padding:12px 14px;
+    border-radius:14px;
+    background:var(--surface-soft);
+    color:var(--text);
+}
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%) translateY(30px);
+    background:var(--text);
+    color:var(--bg);
+    padding:12px 18px;
+    border-radius:999px;
+    opacity:0;
+    pointer-events:none;
+    transition:0.25s ease;
+    z-index:1200;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+@media (max-width:1100px){
+    .hero,
+    .feature-grid,
+    .insights-layout,
+    .newsletter{
+        grid-template-columns:1fr;
+    }
+
+    .hero-panel{
+        justify-self:start;
+    }
+
+    .articles-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .newsletter-form{
+        justify-content:flex-start;
+    }
+}
+
+@media (max-width:860px){
+    nav{
+        flex-wrap:wrap;
+        gap:14px;
+    }
+
+    .nav-links{
+        order:3;
+        width:100%;
+        justify-content:center;
+        gap:18px;
+        flex-wrap:wrap;
+    }
+
+    .section-head{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .mini-grid,
+    .articles-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width:580px){
+    .hero{
+        padding-top:150px;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .section-head h2{
+        font-size:36px;
+    }
+
+    .feature-copy h3,
+    .newsletter h3,
+    .tips-panel h3,
+    .article-copy h3{
+        font-size:28px;
+    }
+
+    .newsletter input{
+        min-width:100%;
+    }
+
+    footer{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 3c4.97 0 9 4.03 9 9"></path>
+                <path d="M12 3a9 9 0 0 0-9 9"></path>
+                <path d="M3 12h18"></path>
+                <path d="M12 21c-2.5-2.6-4-5.6-4-9s1.5-6.4 4-9c2.5 2.6 4 5.6 4 9s-1.5 6.4-4 9z"></path>
+            </svg>
+        </div>
+        <h2>WanderVerse</h2>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#featured" class="nav-link">Featured</a></li>
+        <li><a href="#stories" class="nav-link">Stories</a></li>
+        <li><a href="#guides" class="nav-link">Guides</a></li>
+        <li><a href="#newsletter" class="nav-link">Subscribe</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Open search">
+            <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+        </button>
+        <button class="icon-btn" id="favoriteToggle" aria-label="Save favorites">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21s-6.7-4.35-9-8.28C1.1 9.42 2.5 5.5 6.54 5.1c2.07-.2 4.05.8 5.46 2.58 1.41-1.78 3.39-2.78 5.46-2.58 4.04.4 5.44 4.32 3.54 7.62C18.7 16.65 12 21 12 21z"></path>
+            </svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+            <svg viewBox="0 0 24 24">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3c0 5 4.03 9 9 9 .27 0 .53-.01.79-.21z"></path>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<div class="search-panel" id="searchPanel">
+    <input type="text" id="searchInput" placeholder="Search places, posts, itineraries...">
+    <div class="search-results">
+        <a href="#stories">Weekend in Kyoto</a>
+        <a href="#stories">Alpine Train Diaries</a>
+        <a href="#guides">Slow travel packing notes</a>
+    </div>
+</div>
+
+<header class="hero" id="home">
+    <div class="hero-copy">
+        <div class="eyebrow">New Journal Drop • Spring Routes 2026</div>
+        <h1>Stories from roads worth remembering.</h1>
+        <p>WanderVerse is a travel blog for people who want more than quick checklists. We collect route ideas, honest field notes, neighborhood finds, and the tiny details that make a place stay with you.</p>
+        <div class="hero-actions">
+            <button class="primary-btn" data-scroll="#stories">Read Latest Stories</button>
+            <button class="secondary-btn" data-scroll="#featured">Browse Destinations</button>
+        </div>
+    </div>
+
+    <div class="hero-panel">
+        <h3>On This Week's Radar</h3>
+        <div class="trip-list">
+            <div class="trip-item">
+                <div>
+                    <strong>Kyoto Morning Walks</strong>
+                    <span>Tea lanes, quiet shrines, riverside cafes</span>
+                </div>
+                <strong>4 min</strong>
+            </div>
+            <div class="trip-item">
+                <div>
+                    <strong>Lisbon Tram Notes</strong>
+                    <span>Miradouros, pastel spots, and sunset lines</span>
+                </div>
+                <strong>6 min</strong>
+            </div>
+            <div class="trip-item">
+                <div>
+                    <strong>Swiss Rail Journal</strong>
+                    <span>Panoramic windows and alpine villages</span>
+                </div>
+                <strong>5 min</strong>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="featured">
+    <div class="section-head">
+        <div>
+            <h2>Featured Postcards</h2>
+        </div>
+        <p>Three places we keep returning to in conversation: one for food, one for stillness, and one for that slight feeling that the whole trip turned cinematic for a minute.</p>
+    </div>
+
+    <div class="feature-grid">
+        <article class="feature-card">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1200&q=80" alt="View of Santorini with blue domes">
+            <div class="feature-copy">
+                <div class="meta">
+                    <span>Featured Essay</span>
+                    <span>7 min read</span>
+                    <span>Greece</span>
+                </div>
+                <h3>Santorini at First Light</h3>
+                <p>Before the cruise crowds and postcard poses, the island feels almost whispered. This piece follows one sunrise route through whitewashed alleys, bakery stops, and a cliff edge that made the early alarm feel like a bargain.</p>
+            </div>
+        </article>
+
+        <div class="side-stack">
+            <article class="side-card">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80" alt="Tropical beach in Bali">
+                <div class="content">
+                    <div class="meta">
+                        <span>Island Notes</span>
+                        <span>Bali</span>
+                    </div>
+                    <h3>Where Bali Slows Down</h3>
+                    <p>Rice terraces, late lunches, and the villages that reward staying a little longer.</p>
+                </div>
+            </article>
+
+            <article class="side-card">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80" alt="Mountain train in the Swiss Alps">
+                <div class="content">
+                    <div class="meta">
+                        <span>Rail Journal</span>
+                        <span>Swiss Alps</span>
+                    </div>
+                    <h3>The Train Window Everyone Talks About</h3>
+                    <p>A route guide for watching the Alps unfold without spending the whole trip switching platforms.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="stories">
+    <div class="section-head">
+        <div>
+            <h2>Latest Stories</h2>
+        </div>
+        <p>Think of this as the actual blog shelf: longer entries, neighborhood notes, and destination pieces with enough detail to be useful after the pretty photos wear off.</p>
+    </div>
+
+    <div class="tag-row">
+        <button class="tag active">All Posts</button>
+        <button class="tag">City Breaks</button>
+        <button class="tag">Food Trails</button>
+        <button class="tag">Nature</button>
+        <button class="tag">Budget Tips</button>
+    </div>
+
+    <div class="articles-grid">
+        <article class="article-card">
+            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80" alt="Street view in Kyoto">
+            <div class="article-copy">
+                <div class="meta">
+                    <span>Japan</span>
+                    <span>5 min read</span>
+                </div>
+                <h3>A Weekend in Kyoto Without Rushing It</h3>
+                <p>Temple mornings, matcha breaks, and a realistic two-day route for travelers who like walking more than queueing.</p>
+                <div class="article-footer">
+                    <a class="read-link" href="#newsletter">Read Story</a>
+                    <span>Apr 26</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80" alt="Coastline in Portugal">
+            <div class="article-copy">
+                <div class="meta">
+                    <span>Portugal</span>
+                    <span>4 min read</span>
+                </div>
+                <h3>Lisbon Through Tram Windows and Cafe Stops</h3>
+                <p>The neighborhoods that feel best when you leave room to drift, snack, and miss one planned stop on purpose.</p>
+                <div class="article-footer">
+                    <a class="read-link" href="#newsletter">Read Story</a>
+                    <span>Apr 22</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="article-card">
+            <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1200&q=80" alt="Mountains and lake in Canada">
+            <div class="article-copy">
+                <div class="meta">
+                    <span>Canada</span>
+                    <span>6 min read</span>
+                </div>
+                <h3>Banff in Layers: Lakes, Pines, and Cold Mornings</h3>
+                <p>A mountain diary with trail timing, weather surprises, and the spots that were actually worth the detour.</p>
+                <div class="article-footer">
+                    <a class="read-link" href="#newsletter">Read Story</a>
+                    <span>Apr 18</span>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="guides">
+    <div class="section-head">
+        <div>
+            <h2>Guides and Field Notes</h2>
+        </div>
+        <p>A few practical things that make a trip feel smoother: what to carry, when to book, and how to keep your itinerary from turning into unpaid admin.</p>
+    </div>
+
+    <div class="insights-layout">
+        <aside class="tips-panel">
+            <h3>Quick Travel Notes</h3>
+            <ul class="tips-list">
+                <li>Pack one outfit that works for transit, weather changes, and a casual dinner. You will wear it more than you think.</li>
+                <li>Save one offline map, one hotel screenshot, and one train booking PDF before airport Wi-Fi starts playing games.</li>
+                <li>On short trips, plan one anchor activity each day and let the rest stay loose enough for accidental discoveries.</li>
+                <li>Write down three details every night. They are what turn photos into memories later.</li>
+            </ul>
+        </aside>
+
+        <div class="mini-grid">
+            <article class="mini-card">
+                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=80" alt="Traveler packing luggage">
+                <div class="content">
+                    <div class="meta">
+                        <span>Packing</span>
+                        <span>Checklist</span>
+                    </div>
+                    <h3>Carry-On Only for 5 Days</h3>
+                    <p>How to pack light without ending up annoyed at yourself by day two.</p>
+                </div>
+            </article>
+
+            <article class="mini-card">
+                <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1000&q=80" alt="Traveler using a camera on a city street">
+                <div class="content">
+                    <div class="meta">
+                        <span>Photography</span>
+                        <span>Creative Notes</span>
+                    </div>
+                    <h3>Getting Better Travel Photos Fast</h3>
+                    <p>Simple framing habits that help your pictures feel more lived-in and less generic.</p>
+                </div>
+            </article>
+
+            <article class="mini-card">
+                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=80" alt="Traveler working from laptop in a cafe">
+                <div class="content">
+                    <div class="meta">
+                        <span>Remote Travel</span>
+                        <span>Workflow</span>
+                    </div>
+                    <h3>Working While Moving Cities</h3>
+                    <p>Wi-Fi, time zones, and how to stay functional when your inbox follows you on the road.</p>
+                </div>
+            </article>
+
+            <article class="mini-card">
+                <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1000&q=80" alt="Passport and travel accessories">
+                <div class="content">
+                    <div class="meta">
+                        <span>Budget</span>
+                        <span>Planning</span>
+                    </div>
+                    <h3>Small Ways to Save on Longer Trips</h3>
+                    <p>Booking patterns and spending choices that stretch the trip without making it feel restrictive.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="newsletter">
+    <div class="newsletter">
+        <div>
+            <h3>Get the next story in your inbox.</h3>
+            <p>Monthly dispatches with new blog posts, destination notes, and a few routes we think deserve more attention.</p>
+            <div class="newsletter-note" id="newsletterNote">You are on the list. Next postcard incoming.</div>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="emailField" placeholder="Email address" required>
+            <button type="submit" class="primary-btn">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>WanderVerse Travel Blog</p>
+    <p>For curious travelers, careful planners, and people who still write notes after the trip ends.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const navbar = document.getElementById("navbar");
+const navLinks = document.querySelectorAll(".nav-link");
+const articleCards = document.querySelectorAll(".article-card");
+const searchToggle = document.getElementById("searchToggle");
+const favoriteToggle = document.getElementById("favoriteToggle");
+const themeToggle = document.getElementById("themeToggle");
+const searchPanel = document.getElementById("searchPanel");
+const searchInput = document.getElementById("searchInput");
+const toast = document.getElementById("toast");
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterNote = document.getElementById("newsletterNote");
+const tagButtons = document.querySelectorAll(".tag");
+const observedSections = document.querySelectorAll("header[id], section[id]");
+
+window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.18 });
+
+articleCards.forEach((card) => revealObserver.observe(card));
+
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+            });
+        }
+    });
+}, { rootMargin: "-35% 0px -45% 0px" });
+
+observedSections.forEach((section) => sectionObserver.observe(section));
+
+document.querySelectorAll("[data-scroll]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const target = document.querySelector(button.dataset.scroll);
+        if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+searchToggle.addEventListener("click", () => {
+    const isOpen = searchPanel.classList.toggle("open");
+    searchToggle.classList.toggle("active", isOpen);
+    if (isOpen) {
+        searchInput.focus();
+    }
+});
+
+favoriteToggle.addEventListener("click", () => {
+    favoriteToggle.classList.toggle("active");
+    showToast(favoriteToggle.classList.contains("active") ? "Saved to favorites" : "Removed from favorites");
+});
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    themeToggle.classList.toggle("active");
+    showToast(document.body.classList.contains("dark") ? "Night mode enabled" : "Day mode enabled");
+});
+
+document.addEventListener("click", (event) => {
+    if (!searchPanel.contains(event.target) && !searchToggle.contains(event.target)) {
+        searchPanel.classList.remove("open");
+        searchToggle.classList.remove("active");
+    }
+});
+
+newsletterForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (document.getElementById("emailField").value.trim()) {
+        newsletterNote.classList.add("show");
+        showToast("Subscription confirmed");
+        newsletterForm.reset();
+    }
+});
+
+tagButtons.forEach((tag) => {
+    tag.addEventListener("click", () => {
+        tagButtons.forEach((button) => button.classList.remove("active"));
+        tag.classList.add("active");
+        showToast(tag.textContent + " selected");
+    });
+});
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 1800);
+}
+</script>
+
+</body>
+</html>
